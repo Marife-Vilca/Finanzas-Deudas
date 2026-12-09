@@ -1,0 +1,100 @@
+:root {
+  /* Marca (verde) */
+  --green-50:  #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+
+  /* Neutros */
+  --white:    #ffffff;
+  --gray-25:  #fbfdfb;
+  --gray-50:  #f8faf9;
+  --gray-100: #f1f5f4;
+  --gray-150: #eef0f2;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #cbd5e1;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+
+  /* Estados */
+  --amber-50:  #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-500: #f59e0b;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --red-50:    #fef2f2;
+  --red-700:   #b91c1c;
+  --blue-50:   #eff6ff;
+  --blue-100:  #dbeafe;
+  --blue-700:  #1d4ed8;
+
+  /* Semánticos */
+  --color-bg:           var(--white);
+  --color-surface:      var(--white);
+  --color-surface-soft: var(--gray-25);
+  --color-text:         var(--gray-900);
+  --color-text-soft:    var(--gray-600);
+  --color-muted:        var(--gray-500);
+  --color-border:       var(--gray-200);
+  --color-border-soft:  var(--gray-150);
+  --color-primary:      var(--green-700);
+  --color-primary-hover:var(--green-800);
+  --color-focus:        var(--green-300);
+  --color-debt:         var(--amber-700);
+  --color-danger:       var(--red-700);
+
+  /* Tipografía */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs:   0.8125rem; /* 13 */
+  --fs-sm:   0.875rem;  /* 14 */
+  --fs-base: 1rem;      /* 16 */
+  --fs-md:   1.125rem;  /* 18 */
+  --fs-lg:   1.5rem;    /* 24 */
+  --fs-xl:   1.875rem;  /* 30 */
+  --fs-kpi:  1.75rem;   /* 28 */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:    700;
+  --tracking-tight: -0.02em;
+
+  /* Espaciado (escala de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.12);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+
+  /* Layout */
+  --sidebar-w: 260px;
+  --content-max: none;
+}
