@@ -1,12 +1,13 @@
 import { html, mount, delegate, withBusy } from '../../lib/dom.js';
-import { money, fmtDate, fmtLongToday, monthRange, monthName, todayISO, plural } from '../../lib/format.js';
+import { money, fmtDate, fmtLongToday, monthRange, monthName, todayISO, addDays, plural } from '../../lib/format.js';
 import { estadoCuota } from '../../lib/calc.js';
 import { kpi, ring, chip, pageHeader, emptyState, sectionTitle, iconBadge, skeletons, checkButton } from '../../components/ui.js';
 import { icon } from '../../components/icons.js';
 import { toastError } from '../../components/toast.js';
 import { abrirNuevaPersona } from '../../components/persona-modal.js';
 import { listarResumen } from '../../services/personas.js';
-import { cuotasDelPeriodo, marcarCuota } from '../../services/compras.js';
+import { cuotasDelPeriodo, cuotasPorCobrar, marcarCuota } from '../../services/compras.js';
+import { avisosCobro, DIAS_AVISO } from '../../components/avisos.js';
 
 const sum = (rows, key) => rows.reduce((s, r) => s + r[key], 0);
 
@@ -142,9 +143,14 @@ export async function render(view) {
   mount(view, html`${header()}${skeletons(3)}`);
 
   const load = async () => {
-    const [personas, cuotas] = await Promise.all([listarResumen(), cuotasDelPeriodo(monthRange())]);
+    const [personas, cuotas, avisos] = await Promise.all([
+      listarResumen(),
+      cuotasDelPeriodo(monthRange()),
+      cuotasPorCobrar(addDays(todayISO(), DIAS_AVISO)),
+    ]);
     mount(view, html`
       ${header()}
+      ${avisosCobro(avisos)}
       ${kpis(personas, cuotas)}
       ${personas.length ? personasSection(personas) : primerosPasos()}
       <section class="section" aria-labelledby="h-mes">
@@ -162,6 +168,10 @@ export async function render(view) {
         toastError(error);
       }
     }),
+    'avisos-todos': (btn) => {
+      view.querySelectorAll('[data-extra]').forEach((el) => { el.hidden = false; });
+      btn.remove();
+    },
     'new-persona': async () => {
       const nueva = await abrirNuevaPersona();
       if (nueva) location.hash = `#/persona/${nueva.id}`;

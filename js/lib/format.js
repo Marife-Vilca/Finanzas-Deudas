@@ -23,6 +23,12 @@ export function parseISO(iso) {
   return new Date(y, m - 1, d);
 }
 
+export function addDays(iso, days) {
+  const date = parseISO(iso);
+  date.setDate(date.getDate() + days);
+  return toISO(date);
+}
+
 export function addMonths(iso, months) {
   const date = parseISO(iso);
   const day = date.getDate();

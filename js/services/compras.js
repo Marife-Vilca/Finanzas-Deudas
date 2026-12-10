@@ -44,6 +44,15 @@ export async function deshacerAdelanto(adelantoId) {
   unwrap(await supabase.rpc('deshacer_adelanto', { p_adelanto_id: adelantoId }));
 }
 
+export async function cuotasPorCobrar(hastaISO) {
+  return unwrap(await supabase
+    .from('cuotas')
+    .select('id, numero, monto, vence, pagada, compra:compras!inner(id, producto, total_cuotas:cuotas(count), persona:personas!inner(id, nombre, telefono))')
+    .eq('pagada', false)
+    .lte('vence', hastaISO)
+    .order('vence'));
+}
+
 export async function cuotasDelPeriodo({ start, end }) {
   return unwrap(await supabase
     .from('cuotas')

@@ -554,3 +554,41 @@
 @media (max-width: 340px) {
   .compra-card__stats, .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Avisos de cobro (admin) ---------- */
+.icon-badge--red { background: #fee2e2; color: var(--red-700); }
+.chip--danger { background: #fee2e2; color: var(--red-700); }
+.text-danger { color: var(--red-700); }
+
+.avisos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--amber-200);
+  background: var(--amber-50);
+  animation: fade-in var(--dur-base) var(--ease);
+}
+.avisos--danger { border-color: #fecaca; background: var(--red-50); }
+.avisos__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.avisos__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.avisos__more { align-self: center; }
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--color-border);
+}
+.aviso__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.aviso__actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+
+@media (max-width: 640px) {
+  .aviso { flex-wrap: wrap; }
+  .aviso__text { flex-basis: calc(100% - 56px); }
+  .aviso__actions { width: 100%; justify-content: flex-start; flex-wrap: nowrap; }
+  .aviso__actions .btn { flex: 1; }
+}

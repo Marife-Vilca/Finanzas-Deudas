@@ -2,6 +2,7 @@
 import { money, fmtDate, todayISO } from '../lib/format.js';
 import { resumenCompra, estadoCuota } from '../lib/calc.js';
 import { APP_NAME } from '../config.js';
+import { waLink } from '../lib/whatsapp.js';
 
 const JSPDF_URL = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/+esm';
 const GREEN = [21, 128, 61];
@@ -96,13 +97,6 @@ function mensaje(persona, compra) {
   const r = resumenCompra(compra);
   return `Hola ${persona.nombre}, te envío tu estado de cuenta de ${compra.producto}: ` +
     `${r.pagadas} de ${r.cuotas.length} cuotas pagadas. Saldo pendiente: ${money(r.deuda)}.`;
-}
-
-/** Número peruano de 9 dígitos → con código 51. */
-function waLink(telefono, texto) {
-  let digits = (telefono ?? '').replace(/\D/g, '');
-  if (digits.length === 9) digits = `51${digits}`;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(texto)}`;
 }
 
 export async function compartirRecibo({ persona, compra }) {
