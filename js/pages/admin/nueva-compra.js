@@ -81,7 +81,7 @@ function form(personas, personaId) {
         <div class="suggest">
           <div style="display:flex;flex-direction:column;gap:2px">
             <span class="text-sm muted">Cuota sugerida con <span data-out="recargo">${recargo}</span>% de recargo</span>
-            <strong style="font-size:22px;color:var(--green-900)" class="num"><span data-out="sugerida">S/ 0.00</span> <span class="muted text-sm">× <span data-out="cuotas">6</span></span></strong>
+            <strong style="font-size:var(--fs-lg);color:var(--green-900)" class="num"><span data-out="sugerida">S/ 0.00</span> <span class="muted text-sm">× <span data-out="cuotas">6</span></span></strong>
           </div>
           <button type="button" class="btn btn--outline" data-use-suggested>Usar sugerida</button>
         </div>

@@ -53,13 +53,13 @@
 
   /* Tipografía */
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-xs:   0.8125rem; /* 13 */
-  --fs-sm:   0.875rem;  /* 14 */
-  --fs-base: 1rem;      /* 16 */
-  --fs-md:   1.125rem;  /* 18 */
-  --fs-lg:   1.5rem;    /* 24 */
-  --fs-xl:   1.875rem;  /* 30 */
-  --fs-kpi:  1.75rem;   /* 28 */
+  --fs-xs:   0.9375rem; /* 15 */
+  --fs-sm:   1rem;      /* 16 */
+  --fs-base: 1.125rem;  /* 18 */
+  --fs-md:   1.25rem;   /* 20 */
+  --fs-lg:   1.625rem;  /* 26 */
+  --fs-xl:   2rem;      /* 32 */
+  --fs-kpi:  1.875rem;  /* 30 */
   --fw-regular: 400;
   --fw-medium:  500;
   --fw-semibold:600;
@@ -95,6 +95,6 @@
   --dur-base: 220ms;
 
   /* Layout */
-  --sidebar-w: 260px;
+  --sidebar-w: 284px;
   --content-max: none;
 }

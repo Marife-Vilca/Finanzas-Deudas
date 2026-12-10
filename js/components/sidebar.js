@@ -9,6 +9,7 @@ const LINKS = [
   { route: 'inicio', href: '#/inicio', label: 'Inicio', icon: 'home' },
   { route: 'personas', href: '#/personas', label: 'Personas', icon: 'users' },
   { route: 'nueva-compra', href: '#/nueva-compra', label: 'Nueva compra', icon: 'plus' },
+  { route: 'calendario', href: '#/calendario', label: 'Calendario de cobros', icon: 'calendar' },
   { route: 'libreta', href: '#/libreta', label: 'Libreta de préstamos', icon: 'book' },
 ];
 

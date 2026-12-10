@@ -7,7 +7,8 @@ import { confirmModal } from '../../components/modal.js';
 import { abrirNuevaPersona } from '../../components/persona-modal.js';
 import { toast, toastError } from '../../components/toast.js';
 import { listarResumen } from '../../services/personas.js';
-import { listarMovimientos, registrarMovimiento, eliminarMovimiento } from '../../services/libreta.js';
+import { listarMovimientos, listarTodosMovimientos, registrarMovimiento, eliminarMovimiento } from '../../services/libreta.js';
+import { crearCalendarioLibreta } from '../../components/libreta-calendario.js';
 
 const TIPOS = [
   { id: 'pago', label: 'Te pagó' },
@@ -32,7 +33,7 @@ function listaPersonas(personas, selId) {
           <a class="list-select__item" href="#/libreta/${p.id}" aria-current="${p.id === selId ? 'true' : 'false'}" style="color:inherit">
             <span class="list-select__top"><span>${p.nombre}</span><span class="num ${p.saldo_libreta > 0 ? 'text-debt' : ''}">${money(p.saldo_libreta)}</span></span>
             <span class="text-sm muted">Prestado ${money(p.prestado_libreta)} · pagó ${money(p.pagado_libreta)}</span>
-            <span style="font-size:12px;font-weight:600;color:${color}">${alerta.texto}</span>
+            <span style="font-size:var(--fs-xs);font-weight:600;color:${color}">${alerta.texto}</span>
           </a>`;
       })}
     </nav>`;
@@ -102,8 +103,11 @@ function tabla(filas) {
 export async function render(view, { id }) {
   mount(view, html`${header()}${skeletons(3)}`);
 
+  const calendario = crearCalendarioLibreta();
+
   const load = async () => {
-    const personas = ordenar(await listarResumen());
+    const [resumen, todos] = await Promise.all([listarResumen(), listarTodosMovimientos()]);
+    const personas = ordenar(resumen);
     if (!personas.length) {
       mount(view, html`${header()}${emptyState({
         icon: 'coins',
@@ -125,23 +129,26 @@ export async function render(view, { id }) {
         ${kpi({ label: 'Te han devuelto', icon: 'checkCircle', variant: 'green', value: total('pagado_libreta') })}
         ${kpi({ label: 'Te deben', icon: 'wallet', value: total('saldo_libreta'), variant: 'amber' })}
       </section>
+      <section class="section" data-lib-cal-root aria-label="Calendario de la libreta"></section>
       <div class="split">
         ${listaPersonas(personas, sel.id)}
         <section class="split__main section" aria-labelledby="h-det" data-persona="${sel.id}">
           <div class="section__head" style="flex-wrap:wrap">
             <div>
-              <h2 id="h-det" style="font-size:20px"><a href="#/persona/${sel.id}" style="color:inherit">${sel.nombre}</a></h2>
+              <h2 id="h-det" style="font-size:var(--fs-lg)"><a href="#/persona/${sel.id}" style="color:inherit">${sel.nombre}</a></h2>
               <span class="text-sm muted">${alerta.texto}</span>
             </div>
             <div style="text-align:right">
               <span class="text-sm muted">Saldo pendiente</span>
-              <strong class="num text-debt" style="display:block;font-size:26px">${money(saldo)}</strong>
+              <strong class="num text-debt" style="display:block;font-size:var(--fs-xl)">${money(saldo)}</strong>
             </div>
           </div>
           ${formulario()}
           ${tabla(filas)}
         </section>
       </div>`);
+
+    calendario.montar(qs('[data-lib-cal-root]', view), todos);
 
     qs('[data-form]', view).addEventListener('submit', async (event) => {
       event.preventDefault();

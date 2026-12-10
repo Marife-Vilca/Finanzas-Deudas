@@ -75,7 +75,7 @@ export function ticketAdmin(compra) {
                   <tr>
                     <td>${checkButton({ pressed: c.pagada, id: c.id, label: `${c.pagada ? 'Desmarcar' : 'Marcar como pagada'} la cuota ${c.numero}` })}</td>
                     <td style="font-weight:600">Cuota ${c.numero}</td>
-                    <td class="${estado.key === 'vencida' ? 'text-debt' : 'muted'}">${fmtDate(c.vence)}${c.pagada && c.fecha_pago ? html`<br><span style="font-size:11px">pagó ${fmtDate(c.fecha_pago, { year: false })}</span>` : ''}</td>
+                    <td class="${estado.key === 'vencida' ? 'text-debt' : 'muted'}">${fmtDate(c.vence)}${c.pagada && c.fecha_pago ? html`<br><span style="font-size:var(--fs-xs)">pagó ${fmtDate(c.fecha_pago, { year: false })}</span>` : ''}</td>
                     <td class="t-right num ${c.pagada ? 'text-ok' : ''}" style="font-weight:600">${money(c.monto)}</td>
                   </tr>`;
               })}

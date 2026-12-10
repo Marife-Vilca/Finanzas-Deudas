@@ -9,11 +9,12 @@ const ROUTES = {
   personas: () => import('./pages/admin/personas.js'),
   persona: () => import('./pages/admin/persona.js'),
   'nueva-compra': () => import('./pages/admin/nueva-compra.js'),
+  calendario: () => import('./pages/admin/calendario.js'),
   libreta: () => import('./pages/admin/libreta.js'),
 };
 
 const TITLES = {
-  inicio: 'Inicio', personas: 'Personas', persona: 'Persona', 'nueva-compra': 'Nueva compra', libreta: 'Libreta de préstamos',
+  inicio: 'Inicio', personas: 'Personas', persona: 'Persona', 'nueva-compra': 'Nueva compra', calendario: 'Calendario de cobros', libreta: 'Libreta de préstamos',
 };
 
 function parseHash() {

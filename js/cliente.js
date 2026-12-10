@@ -5,13 +5,21 @@ import { requireRole, signOut } from './services/auth.js';
 import { listarPorPersona } from './services/compras.js';
 import { listarMovimientos } from './services/libreta.js';
 import { compraCliente } from './components/compra-cliente.js';
-import { calendario } from './components/calendario.js';
+import { calendarioMes } from './components/calendario.js';
 import { chip, emptyState, iconBadge, skeletons } from './components/ui.js';
 import { abrirCambiarMiPassword } from './components/password-modal.js';
 import { icon } from './components/icons.js';
 
 const root = qs('#app');
 const HOY = todayISO();
+
+const TONO_ESTADO = { pagada: 'ok', proxima: 'next', pendiente: 'neutral', vencida: 'danger' };
+const LEYENDA = [
+  { tono: 'ok', label: 'Pagada' },
+  { tono: 'next', label: 'Próxima' },
+  { tono: 'neutral', label: 'Pendiente' },
+  { tono: 'danger', label: 'Vencida' },
+];
 
 const ESTADO_CHIP = {
   pagada: ['Pagada', 'ok'],
@@ -45,7 +53,7 @@ function construirEventos(compras) {
       if (c.pagada) estado = 'pagada';
       else if (c.vence < HOY) estado = 'vencida';
       else if (resumen.proxima?.id === c.id) estado = 'proxima';
-      eventos.push({ fecha: c.vence, estado, monto: Number(c.monto), numero: c.numero, total: resumen.cuotas.length, producto: compra.producto, tienda: compra.tienda });
+      eventos.push({ fecha: c.vence, estado, tono: TONO_ESTADO[estado], monto: Number(c.monto), numero: c.numero, total: resumen.cuotas.length, producto: compra.producto, tienda: compra.tienda });
     });
   });
   const porDia = new Map();
@@ -141,7 +149,7 @@ function panelCalendario({ eventos, porDia }) {
 
   return html`
     <div class="card cal-card">
-      ${calendario({ year: state.year, month: state.month, eventosPorDia: porDia, seleccionado: state.seleccionado, hoy: HOY })}
+      ${calendarioMes({ year: state.year, month: state.month, eventosPorDia: porDia, seleccionado: state.seleccionado, hoy: HOY, leyenda: LEYENDA, unidad: ['cuota', 'cuotas'] })}
     </div>
     <section class="section" aria-live="polite">
       <div class="section__head">

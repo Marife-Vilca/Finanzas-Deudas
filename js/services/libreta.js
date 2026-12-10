@@ -17,3 +17,11 @@ export async function registrarMovimiento(mov) {
 export async function eliminarMovimiento(id) {
   unwrap(await supabase.from('movimientos_libreta').delete().eq('id', id));
 }
+
+export async function listarTodosMovimientos() {
+  return unwrap(await supabase
+    .from('movimientos_libreta')
+    .select('id, persona_id, tipo, monto, fecha, nota, creado_en, persona:personas(nombre)')
+    .order('fecha')
+    .order('creado_en'));
+}
