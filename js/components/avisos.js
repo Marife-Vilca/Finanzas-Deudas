@@ -4,7 +4,7 @@ import { waLink } from '../lib/whatsapp.js';
 import { iconBadge, chip } from './ui.js';
 import { icon } from './icons.js';
 
-export const DIAS_AVISO = 3;
+export const DIAS_AVISO = 7;
 const VISIBLES = 6;
 
 function describir(cuota, hoy) {
